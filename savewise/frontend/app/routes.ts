@@ -7,4 +7,7 @@ export default [
   route("contact", "welcome/contact.tsx"),
   route("login", "welcome/login.tsx"),
   route("register", "welcome/register.tsx"),
+  route("dashboard", "welcome/dashboard.tsx"),
+  route("app-manager", "welcome/app-manager.tsx"),
+  route("member", "welcome/member-dashboard.tsx"),
 ] satisfies RouteConfig;

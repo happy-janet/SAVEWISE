@@ -2,18 +2,7 @@ import { Link } from "react-router";
 
 export default function Features() {
   return (
-    <div className="site-shell">
-      <header className="site-header">
-        <div className="site-logo">SaveWise</div>
-        <nav className="site-nav">
-          <Link to="/">Home</Link>
-          <Link to="/benefits">Benefits</Link>
-          <Link to="/contact">Contact</Link>
-          <Link to="/login">Login</Link>
-          <Link to="/register">Register</Link>
-        </nav>
-      </header>
-
+    <>
       <main className="hero">
         <div className="hero-left">
           <span className="hero-eyebrow">Features</span>
@@ -28,21 +17,25 @@ export default function Features() {
         </div>
 
         <div className="hero-right">
-          <div className="hero-media">
-            <div className="hero-frame">
-              <img
-                src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80"
-                alt="Team reviewing financial dashboards"
-                className="hero-image"
-              />
-              <div className="hero-pill">Feature spotlight</div>
+          <div className="hero-panel">
+            <span className="hero-pill">Feature spotlight</span>
+            <div className="panel-grid">
+              <article className="panel-card">
+                <span className="panel-icon">🧾</span>
+                <h3>Contribution logging</h3>
+                <p>Capture and report every member contribution automatically.</p>
+              </article>
+              <article className="panel-card">
+                <span className="panel-icon">⚙️</span>
+                <h3>Workflow automation</h3>
+                <p>Reduce manual steps across savings cycles and loan approvals.</p>
+              </article>
+              <article className="panel-card">
+                <span className="panel-icon">🔒</span>
+                <h3>Secure control</h3>
+                <p>Protect your group's data with access controls built for trust.</p>
+              </article>
             </div>
-          </div>
-          <div className="hero-summary">
-            <span className="hero-pill">Designed for growing organizations</span>
-            <p>
-              Each feature is built to reduce manual work and increase visibility across your savings groups and loan programs.
-            </p>
           </div>
         </div>
       </main>
@@ -69,6 +62,6 @@ export default function Features() {
           </article>
         </div>
       </section>
-    </div>
+    </>
   );
 }

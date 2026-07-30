@@ -2,18 +2,7 @@ import { Link } from "react-router";
 
 export default function Benefits() {
   return (
-    <div className="site-shell">
-      <header className="site-header">
-        <div className="site-logo">SaveWise</div>
-        <nav className="site-nav">
-          <Link to="/">Home</Link>
-          <Link to="/features">Features</Link>
-          <Link to="/contact">Contact</Link>
-          <Link to="/login">Login</Link>
-          <Link to="/register">Register</Link>
-        </nav>
-      </header>
-
+    <>
       <main className="hero">
         <div className="hero-left">
           <span className="hero-eyebrow">Benefits</span>
@@ -28,21 +17,25 @@ export default function Benefits() {
         </div>
 
         <div className="hero-right">
-          <div className="hero-media">
-            <div className="hero-frame">
-              <img
-                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
-                alt="Team celebrating success"
-                className="hero-image"
-              />
-              <div className="hero-pill">Community-first design</div>
+          <div className="hero-panel">
+            <span className="hero-pill">Community-first design</span>
+            <div className="panel-grid">
+              <article className="panel-card">
+                <span className="panel-icon">💡</span>
+                <h3>Clear oversight</h3>
+                <p>See every contribution, repayment, and approval in one place.</p>
+              </article>
+              <article className="panel-card">
+                <span className="panel-icon">🤝</span>
+                <h3>Member trust</h3>
+                <p>Improve confidence with transparent updates and reliable reports.</p>
+              </article>
+              <article className="panel-card">
+                <span className="panel-icon">⚡</span>
+                <h3>Less admin work</h3>
+                <p>Automated workflows remove repeated tasks so teams can focus on growth.</p>
+              </article>
             </div>
-          </div>
-          <div className="hero-summary">
-            <span className="hero-pill">Built for impact</span>
-            <p>
-              Help leaders make quicker decisions, reduce errors, and focus on growth instead of spreadsheet headaches.
-            </p>
           </div>
         </div>
       </main>
@@ -61,6 +54,6 @@ export default function Benefits() {
           <p>Automated workflows remove repeated tasks and keep your focus on relationships instead of paperwork.</p>
         </div>
       </section>
-    </div>
+    </>
   );
 }

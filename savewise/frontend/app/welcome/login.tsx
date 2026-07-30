@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 
+const API_BASE = 'http://localhost:3001';
+
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -17,7 +19,7 @@ export default function Login() {
     }
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:3000/auth/login', {
+      const res = await fetch(`${API_BASE}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -25,7 +27,7 @@ export default function Login() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Login failed');
       localStorage.setItem('token', data.token);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err: any) {
       setError(err.message || 'Login failed');
     } finally {
@@ -34,19 +36,7 @@ export default function Login() {
   };
 
   return (
-    <div className="site-shell">
-      <header className="site-header">
-        <div className="site-logo">SaveWise</div>
-        <nav className="site-nav">
-          <Link to="/">Home</Link>
-          <Link to="/features">Features</Link>
-          <Link to="/benefits">Benefits</Link>
-          <Link to="/contact">Contact</Link>
-          <Link to="/register">Register</Link>
-        </nav>
-      </header>
-
-      <main className="section auth-page">
+    <main className="section auth-page">
         <div className="auth-card">
           <div className="section-header">
             <span className="section-eyebrow">Login</span>
@@ -81,6 +71,5 @@ export default function Login() {
           </div>
         </aside>
       </main>
-    </div>
   );
 }
